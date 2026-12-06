@@ -2,7 +2,11 @@
 
 A starting-pitch app for a cappella groups. The user saves songs with their starting pitches. Tapping a song plays the pitches one at a time, then speaks the song's title.
 
-Status: M1 built and tested in a desktop headless browser (2026-12-06). Waiting on real-device testing and deployment (see the M1 acceptance criteria in §8).
+Status: M1 done (2026-12-06). M2 in progress.
+
+Live: https://kenmatz.github.io/music-pitches/ (every push to `main` deploys).
+
+M1 device testing: passed on Windows 11 desktop and an Android phone (Galaxy S25): playback, offline, backup round-trip. **Not yet tested on iPhone.** The open iOS risks in §7 (speech after tones, silent switch) remain unverified.
 
 ---
 
