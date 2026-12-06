@@ -1,0 +1,82 @@
+import { useLiveQuery } from "dexie-react-hooks";
+import { useMemo, useState } from "react";
+import { db, sortByTitle } from "../lib/db";
+import { displayPitch } from "../lib/notes";
+import { usePlayback } from "../usePlayback";
+import { BackupPanel } from "./BackupPanel";
+
+interface Props {
+  onAdd: () => void;
+  onEdit: (id: string) => void;
+}
+
+export function Library({ onAdd, onEdit }: Props) {
+  const songs = useLiveQuery(() => db.songs.toArray().then(sortByTitle), []);
+  const [query, setQuery] = useState("");
+  const { isPlaying, toggle } = usePlayback();
+
+  const shown = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!songs || !q) return songs;
+    return songs.filter((s) => s.title.toLowerCase().includes(q) || s.sayAs?.toLowerCase().includes(q));
+  }, [songs, query]);
+
+  return (
+    <div className="page">
+      <header className="bar">
+        <h1>Pitches</h1>
+        <button className="primary" onClick={onAdd}>
+          + Add song
+        </button>
+      </header>
+
+      {songs && songs.length > 0 && (
+        <input
+          className="search"
+          type="search"
+          placeholder="Search songs"
+          aria-label="Search songs"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+        />
+      )}
+
+      {songs === undefined ? null : songs.length === 0 ? (
+        <div className="empty">
+          <p>No songs yet.</p>
+          <p>Add a song with its starting pitches, then tap it to hear the notes and its title.</p>
+        </div>
+      ) : shown!.length === 0 ? (
+        <p className="empty">No songs match “{query}”.</p>
+      ) : (
+        <ul className="songs">
+          {shown!.map((s) => {
+            const playing = isPlaying(s.id);
+            return (
+              <li key={s.id} className={playing ? "song playing" : "song"}>
+                <button
+                  className="song-play"
+                  onClick={() => toggle(s.id, s)}
+                  aria-label={playing ? `Stop ${s.title}` : `Play ${s.title}`}
+                >
+                  <span className="song-icon" aria-hidden>
+                    {playing ? "■" : "▶"}
+                  </span>
+                  <span className="song-text">
+                    <span className="song-title">{s.title}</span>
+                    <span className="song-notes">{s.notes.map((n) => displayPitch(n.pitch)).join("  ")}</span>
+                  </span>
+                </button>
+                <button className="song-edit" onClick={() => onEdit(s.id)} aria-label={`Edit ${s.title}`}>
+                  Edit
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+
+      <BackupPanel songCount={songs?.length ?? 0} />
+    </div>
+  );
+}

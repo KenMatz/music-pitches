@@ -1,0 +1,33 @@
+# CLAUDE.md
+
+A starting-pitch PWA for a cappella groups: tap a song, hear its starting notes one at a time, then hear its title spoken.
+
+## Read first
+- **[DESIGN.md](DESIGN.md) is the source of truth** for behavior, the data model, and milestones. Read it before adding features or changing behavior. If a change conflicts with it, ask the user, then update DESIGN.md along with the code.
+- Build in milestone order (M1 → M2 → M3). Don't start a later milestone's features early.
+
+## Stack
+React + TypeScript (strict) + Vite, `vite-plugin-pwa`, Dexie (IndexedDB), Web Audio API, Web Speech API, dnd-kit. No backend, no accounts. Everything runs offline after the first load.
+
+## Conventions
+- Keep audio, speech, storage, and note parsing in plain TS modules, separate from React components, so they can be tested and reused if the app is wrapped with Capacitor later.
+- Tones are pluggable functions in a registry (see DESIGN.md §5.2). Don't hard-code a single tone.
+- Pitches use scientific pitch notation (middle C = C4). Keep the user's spelling (Bb vs A#) for display.
+- Never break the export format without bumping `formatVersion` and adding a migration.
+- Unit-test note parsing, pitch → frequency conversion, and import/export validation.
+- Audio and speech behave differently on iOS Safari. Treat iOS as a first-class target and note anything that needs testing on a real device (DESIGN.md §7).
+
+## Commands
+- `npm run dev`: dev server with hot reload
+- `npm test`: unit tests (Vitest)
+- `npm run typecheck`: TypeScript only
+- `npm run build`: type check and production build into `dist/` (includes the service worker)
+- `npm run preview`: serve `dist/` locally. Use this to test offline and install behavior, which dev mode doesn't cover.
+- `node scripts/make-icons.mjs`: regenerate the icons in `public/`
+
+The user's `~/.npmrc` sets `bin-links=false`, so `node_modules/.bin` doesn't exist. The npm scripts call each tool's entry file directly (e.g. `node node_modules/vite/bin/vite.js`). Keep new scripts in that form, and don't change the user's npm config.
+
+## Layout
+- `src/lib/`: framework-free modules: `notes` (parsing, pitch math), `tones` (tone registry), `speech`, `player` (playback sequencing), `db` (Dexie), `backup` (export/import)
+- `src/components/`: React screens (`Library`, `SongEditor`, `BackupPanel`)
+- `src/usePlayback.ts`: React hook over the shared player (tap to play, tap again to stop)
