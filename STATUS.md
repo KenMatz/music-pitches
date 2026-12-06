@@ -20,7 +20,7 @@ Live app: https://kenmatz.github.io/music-pitches/
   - [x] Android phone (Galaxy S25): same checks
   - [ ] iPhone: same checks, plus the silent-switch check. *Postponed by choice; see DESIGN.md §7 for the open iOS risks.*
 
-## M2 — "Rehearsal-ready" (built 2026-12-06; waiting on your device check)
+## M2 — "Rehearsal-ready" (2026-12-06; done except the "say it like" check, postponed)
 
 - [x] Piano keyboard synced with the text field (88 keys, scrollable, ♭/♯ spelling, ⌫ remove last)
 - [x] Note chips: tap to preview, drag to reorder (press and hold on touch), ◀ ▶ move buttons, part labels, delete
@@ -32,8 +32,9 @@ Live app: https://kenmatz.github.io/music-pitches/
 - [x] iOS "Add to Home Screen" hint (iPhone/iPad Safari only; dismissible)
 - [x] Backup reminder ("Back up now" / "Later" snoozes 3 days)
 - **Acceptance**
-  - [ ] Enter a four-part song using only the keyboard. *Passes in automated browser tests; confirm on your phone.*
-  - [ ] Fix a mispronounced title with "say it like". *Passes in automated browser tests; confirm by ear on your phone.*
+  - [x] Enter a four-part song using only the keyboard (desktop and Galaxy S25)
+  - [x] Voice picker lists and uses the device's voices (Galaxy S25)
+  - [ ] Fix a mispronounced title with "say it like". *Postponed by choice; passes in automated browser tests, still needs a by-ear check on a phone.*
 
 ## M3 — "Concert-ready"
 
