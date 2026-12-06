@@ -30,7 +30,8 @@ React + TypeScript (strict) + Vite, `vite-plugin-pwa`, Dexie (IndexedDB), Web Au
 The user's `~/.npmrc` sets `bin-links=false`, so `node_modules/.bin` doesn't exist. The npm scripts call each tool's entry file directly (e.g. `node node_modules/vite/bin/vite.js`). Keep new scripts in that form, and don't change the user's npm config.
 
 ## Layout
-- `src/lib/`: framework-free modules: `notes` (parsing, pitch math), `noteEdit` (note-list edits), `keyboard` (piano layout), `tones` (tone registry), `speech`, `player` (playback sequencing), `db` (Dexie: songs, set lists, settings), `backup` (export/import), `safety` (backup reminder, persistent storage, iOS install hint)
-- `src/components/`: React screens and parts (`Library`, `SongEditor`, `PianoKeyboard`, `NoteChips`, `SettingsScreen`, `BackupPanel`, `Banners`)
+- `src/lib/`: framework-free modules: `notes` (parsing, pitch math), `noteEdit` (note-list edits), `keyboard` (piano layout), `tones` (tone registry), `speech`, `player` (playback sequencing), `db` (Dexie: songs, set lists, settings), `backup` (export/import), `safety` (backup reminder, persistent storage, iOS install hint), `setlist` (set-list helpers, performance shortcuts), `wakeLock`
+- `src/components/`: React screens and parts (`Library`, `SongEditor`, `PianoKeyboard`, `NoteChips`, `SettingsScreen`, `BackupPanel`, `Banners`, `SetLists`, `SetListEditor`, `Performance`)
 - `src/usePlayback.ts`, `src/useSettings.ts`: React hooks over the shared player and live settings
+- `src/backupActions.ts`: backup file kept ready in memory, so the share sheet opens straight from the tap (Safari requires a user gesture)
 - DB schema changes: add a new `this.version(n)` in `db.ts`; never edit an existing version. Test that older data survives the upgrade.

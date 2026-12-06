@@ -5,14 +5,21 @@ import { displayPitch } from "../lib/notes";
 import { usePlayback } from "../usePlayback";
 import { useSettings } from "../useSettings";
 import { BackupReminder, InstallHint } from "./Banners";
+import { SetLists } from "./SetLists";
+
+export type LibraryTab = "songs" | "setlists";
 
 interface Props {
+  tab: LibraryTab;
+  onTab: (tab: LibraryTab) => void;
   onAdd: () => void;
   onEdit: (id: string) => void;
   onSettings: () => void;
+  onNewSetList: () => void;
+  onOpenSetList: (id: string) => void;
 }
 
-export function Library({ onAdd, onEdit, onSettings }: Props) {
+export function Library({ tab, onTab, onAdd, onEdit, onSettings, onNewSetList, onOpenSetList }: Props) {
   const songs = useLiveQuery(() => db.songs.toArray().then(sortByTitle), []);
   const [query, setQuery] = useState("");
   const { isPlaying, toggle } = usePlayback();
@@ -32,14 +39,34 @@ export function Library({ onAdd, onEdit, onSettings }: Props) {
           <button onClick={onSettings} aria-label="Settings">
             ⚙
           </button>
-          <button className="primary" onClick={onAdd}>
-            + Add song
-          </button>
+          {tab === "songs" ? (
+            <button className="primary" onClick={onAdd}>
+              + Add song
+            </button>
+          ) : (
+            <button className="primary" onClick={onNewSetList}>
+              + New set list
+            </button>
+          )}
         </div>
       </header>
 
       <InstallHint dismissed={settings.installHintDismissed} />
       {songs && <BackupReminder settings={settings} songCount={songs.length} />}
+
+      <div className="tabs" role="tablist">
+        <button role="tab" aria-selected={tab === "songs"} onClick={() => onTab("songs")}>
+          Songs
+        </button>
+        <button role="tab" aria-selected={tab === "setlists"} onClick={() => onTab("setlists")}>
+          Set lists
+        </button>
+      </div>
+
+      {tab === "setlists" ? (
+        <SetLists onOpen={onOpenSetList} />
+      ) : (
+        <>
 
       {songs && songs.length > 0 && (
         <input
@@ -85,6 +112,8 @@ export function Library({ onAdd, onEdit, onSettings }: Props) {
             );
           })}
         </ul>
+      )}
+        </>
       )}
     </div>
   );

@@ -1,11 +1,12 @@
 import { useMemo, useState } from "react";
-import { exportBackupFile } from "../backupActions";
+import { saveBackup, useBackupFile } from "../backupActions";
 import { updateSettings } from "../lib/db";
 import { BACKUP_SNOOZE_MS, currentPlatform, shouldRemindBackup, shouldShowInstallHint } from "../lib/safety";
 import type { AppSettings } from "../lib/types";
 
 export function BackupReminder({ settings, songCount }: { settings: AppSettings; songCount: number }) {
   const [busy, setBusy] = useState(false);
+  const backup = useBackupFile();
   if (!shouldRemindBackup(settings, songCount)) return null;
   const never = settings.lastBackupAt === undefined;
   return (
@@ -20,10 +21,11 @@ export function BackupReminder({ settings, songCount }: { settings: AppSettings;
       <div className="row">
         <button
           className="primary"
-          disabled={busy}
+          disabled={busy || !backup}
           onClick={() => {
+            if (!backup) return;
             setBusy(true);
-            void exportBackupFile().finally(() => setBusy(false));
+            void saveBackup(backup.file).finally(() => setBusy(false));
           }}
         >
           Back up now

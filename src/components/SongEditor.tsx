@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { db, deleteSong, newId, saveSong, updateSettings } from "../lib/db";
+import { db, deleteSong, newId, saveSong, setListsContaining, updateSettings } from "../lib/db";
 import { appendNote, applyText, cleanLabels, moveNote, removeNoteAt, setNoteLabel } from "../lib/noteEdit";
 import { displayPitch, formatNotes, pitchToMidi } from "../lib/notes";
 import { player } from "../lib/player";
@@ -86,7 +86,11 @@ export function SongEditor({ songId, onDone }: Props) {
 
   const remove = async () => {
     if (!original) return;
-    if (!window.confirm(`Delete “${original.title}”? This can't be undone.`)) return;
+    const lists = await setListsContaining(original.id);
+    const inLists = lists.length
+      ? `\n\nIt will also be removed from ${lists.length === 1 ? "this set list" : "these set lists"}: ${lists.map((l) => l.name).join(", ")}.`
+      : "";
+    if (!window.confirm(`Delete “${original.title}”? This can't be undone.${inLists}`)) return;
     await deleteSong(original.id);
     onDone();
   };

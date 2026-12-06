@@ -2,7 +2,7 @@
 
 A starting-pitch app for a cappella groups. The user saves songs with their starting pitches. Tapping a song plays the pitches one at a time, then speaks the song's title.
 
-Status: M1 done (2026-12-06). M2 built and deployed (2026-12-06); waiting on device check. Progress is tracked in [STATUS.md](STATUS.md).
+Status: M1 and M2 done (2026-12-06). M3 built and deployed (2026-12-06); waiting on device check. Progress is tracked in [STATUS.md](STATUS.md).
 
 Live: https://kenmatz.github.io/music-pitches/ (every push to `main` deploys).
 
@@ -140,6 +140,7 @@ interface Settings {
 ### 5.6 Set lists
 - Named, ordered selections of library songs. Drag to reorder. The same song can be in several lists.
 - Deleting a song removes it from every set list, after a confirmation that names the lists affected.
+- A song appears at most once in a set list. Set-list edits save as you go (no Save button).
 
 ### 5.7 Performance mode
 - **Focus view:** one large card for the current song (title and notes). Tap the card to play or stop.
@@ -149,7 +150,9 @@ interface Settings {
 - **Optional auto-advance** to the next song after playback (setting).
 - **Touch guards:** leaving performance mode needs a deliberate action (e.g. a long-press or a confirm), so a stray touch doesn't drop out of the set.
 - **Mute warning:** on entry, play a short soft tone and remind the user to check the silent switch and volume. iOS mutes web audio when the silent switch is on (see §7).
-- **Keyboard and pedal shortcuts:** Space/Enter = play or stop, →/PageDown = next, ←/PageUp = previous. Most Bluetooth page-turner pedals send these keys.
+- **Keyboard and pedal shortcuts:** Space/Enter = play or stop, →/↓/PageDown = next, ←/↑/PageUp = previous, Esc = leave (asks first). Most Bluetooth page-turner pedals send these keys.
+- Next/Prev only move; they stop any playback but don't start the next song. Play is always a separate tap (or Space), unless auto-advance moved on for you.
+- The system Back gesture/button doesn't leave performance mode; a short notice points to "Hold to exit".
 
 ### 5.8 Backup and data safety
 - **Export:** creates the JSON backup. On mobile, use the Web Share API (share sheet: Files, AirDrop, Drive, email). Fall back to a file download.

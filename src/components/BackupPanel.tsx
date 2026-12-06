@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { exportBackupFile } from "../backupActions";
+import { saveBackup, useBackupFile } from "../backupActions";
 import { applyImport, validateBackup, type BackupData, type ImportMode } from "../lib/backup";
 import { db } from "../lib/db";
 
@@ -15,9 +15,14 @@ export function BackupPanel({ songCount, lastBackupAt }: Props) {
   const [pending, setPending] = useState<BackupData | null>(null);
   const [status, setStatus] = useState<Status>({ kind: "idle" });
 
+  const backup = useBackupFile();
+
   const doExport = async () => {
-    const n = await exportBackupFile();
-    setStatus({ kind: "done", message: `Backed up ${n} song${n === 1 ? "" : "s"}.` });
+    if (!backup) return;
+    const n = backup.songCount;
+    if (await saveBackup(backup.file)) {
+      setStatus({ kind: "done", message: `Backed up ${n} song${n === 1 ? "" : "s"}.` });
+    }
   };
 
   const onFile = async (file: File | undefined) => {
@@ -58,7 +63,7 @@ export function BackupPanel({ songCount, lastBackupAt }: Props) {
         {lastBackupAt ? `Last backup: ${new Date(lastBackupAt).toLocaleString()}` : "No backup made yet on this device."}
       </p>
       <div className="row">
-        <button onClick={() => void doExport()} disabled={songCount === 0}>
+        <button onClick={() => void doExport()} disabled={songCount === 0 || !backup}>
           Export backup
         </button>
         <button onClick={() => fileInput.current?.click()}>Import backup…</button>

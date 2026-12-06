@@ -37,10 +37,17 @@ export class Player {
   private master: GainNode | null = null;
   private timer: ReturnType<typeof setTimeout> | null = null;
   private listeners = new Set<Listener>();
+  private finishListeners = new Set<() => void>();
 
   subscribe(fn: Listener): () => void {
     this.listeners.add(fn);
     return () => this.listeners.delete(fn);
+  }
+
+  /** Called when a song plays to the end (not when stopped). */
+  onFinish(fn: () => void): () => void {
+    this.finishListeners.add(fn);
+    return () => this.finishListeners.delete(fn);
   }
 
   get current(): { state: PlayerState; token: number } {
@@ -133,6 +140,7 @@ export class Player {
     this.master?.disconnect();
     this.master = null;
     this.setState("idle");
+    for (const fn of this.finishListeners) fn();
   }
 
   private setState(s: PlayerState): void {

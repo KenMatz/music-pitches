@@ -103,6 +103,18 @@ export function SettingsScreen({ onDone, songCount }: Props) {
             Reset to defaults
           </button>
         </div>
+        <h2>Performance mode</h2>
+        <label className="check">
+          <input
+            type="checkbox"
+            checked={s.autoAdvance}
+            onChange={(e) => void updateSettings({ autoAdvance: e.target.checked })}
+          />
+          <span>
+            Move to the next song after each one plays
+            <span className="hint"> Then you only tap to play. Stopping a song doesn't move on.</span>
+          </span>
+        </label>
       </section>
 
       <BackupPanel songCount={songCount} lastBackupAt={s.lastBackupAt} />
