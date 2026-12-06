@@ -58,6 +58,23 @@ export function speak(text: string, opts: SpeakOptions = {}): Promise<void> {
   });
 }
 
+/**
+ * Installed voices. Browsers load them asynchronously, so this calls
+ * `onChange` with the current list now and again whenever it changes.
+ * Returns an unsubscribe function.
+ */
+export function watchVoices(onChange: (voices: SpeechSynthesisVoice[]) => void): () => void {
+  if (!speechSupported()) {
+    onChange([]);
+    return () => {};
+  }
+  const synth = window.speechSynthesis;
+  const update = () => onChange(synth.getVoices());
+  update();
+  synth.addEventListener("voiceschanged", update);
+  return () => synth.removeEventListener("voiceschanged", update);
+}
+
 export function cancelSpeech(): void {
   if (speechSupported()) window.speechSynthesis.cancel();
 }

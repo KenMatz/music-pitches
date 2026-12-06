@@ -90,6 +90,20 @@ export class Player {
     return token;
   }
 
+  /**
+   * Play one short note (keyboard taps, chip preview). Stops any song
+   * playback first. Call from a tap handler.
+   */
+  playNote(pitch: string, settings: PlaybackSettings, durationMs = 700): void {
+    if (this.state !== "idle") this.stop();
+    const ac = audio();
+    const out = ac.createGain();
+    out.connect(ac.destination);
+    const dur = durationMs / 1000;
+    getTone(settings.toneId)(ac, out, midiToFrequency(pitchToMidi(pitch)), ac.currentTime + 0.01, dur);
+    setTimeout(() => out.disconnect(), (dur + RELEASE_S) * 1000 + 200);
+  }
+
   /** Stop any playback immediately. */
   stop(): void {
     this.halt();

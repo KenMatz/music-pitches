@@ -1,30 +1,23 @@
 import { useRef, useState } from "react";
-import { applyImport, backupFileName, exportAll, validateBackup, type BackupData, type ImportMode } from "../lib/backup";
+import { exportBackupFile } from "../backupActions";
+import { applyImport, validateBackup, type BackupData, type ImportMode } from "../lib/backup";
 import { db } from "../lib/db";
 
 interface Props {
   songCount: number;
+  lastBackupAt?: number;
 }
 
 type Status = { kind: "idle" } | { kind: "error"; message: string } | { kind: "done"; message: string };
 
-export function BackupPanel({ songCount }: Props) {
+export function BackupPanel({ songCount, lastBackupAt }: Props) {
   const fileInput = useRef<HTMLInputElement>(null);
   const [pending, setPending] = useState<BackupData | null>(null);
   const [status, setStatus] = useState<Status>({ kind: "idle" });
 
   const doExport = async () => {
-    const file = await exportAll(db);
-    const blob = new Blob([JSON.stringify(file, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = backupFileName();
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    setStatus({ kind: "done", message: `Backed up ${file.songs.length} song${file.songs.length === 1 ? "" : "s"}.` });
+    const n = await exportBackupFile();
+    setStatus({ kind: "done", message: `Backed up ${n} song${n === 1 ? "" : "s"}.` });
   };
 
   const onFile = async (file: File | undefined) => {
@@ -61,6 +54,9 @@ export function BackupPanel({ songCount }: Props) {
     <section className="backup">
       <h2>Backup</h2>
       <p className="hint">Songs are saved only on this device. Keep a backup file somewhere safe.</p>
+      <p className="hint">
+        {lastBackupAt ? `Last backup: ${new Date(lastBackupAt).toLocaleString()}` : "No backup made yet on this device."}
+      </p>
       <div className="row">
         <button onClick={() => void doExport()} disabled={songCount === 0}>
           Export backup

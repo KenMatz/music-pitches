@@ -234,22 +234,6 @@ input {
   gap: 8px;
 }
 
-.chip {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-width: 52px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  font-weight: 600;
-}
-
-.chip small {
-  font-weight: 400;
-  color: var(--muted);
-}
 
 .preview {
   min-height: 56px;
@@ -279,4 +263,237 @@ input {
 
 .confirm p {
   margin: 0 0 4px;
+}
+
+/* ---- M2 ---- */
+
+.bar-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.bar-spacer {
+  width: 72px;
+}
+
+select {
+  font: inherit;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.field > label:first-child {
+  font-weight: 600;
+}
+
+.input-row {
+  display: flex;
+  gap: 8px;
+}
+
+.input-row input {
+  flex: 1;
+  min-width: 0;
+}
+
+.banner {
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--accent);
+  background: var(--playing);
+}
+
+.banner p {
+  margin: 0;
+}
+
+/* Keyboard */
+.keyboard-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.keyboard-bar .hint {
+  flex: 1;
+}
+
+.seg {
+  display: flex;
+}
+
+.seg button {
+  min-width: 44px;
+  padding: 0 10px;
+  border-radius: 0;
+}
+
+.seg button:first-child {
+  border-radius: var(--radius) 0 0 var(--radius);
+}
+
+.seg button:last-child {
+  border-radius: 0 var(--radius) var(--radius) 0;
+  border-left: 0;
+}
+
+.seg button[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+  font-weight: 700;
+}
+
+.keyboard {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: #222;
+  -webkit-overflow-scrolling: touch;
+}
+
+.keyboard-inner {
+  position: relative;
+  height: 128px;
+}
+
+.key {
+  position: absolute;
+  top: 0;
+  min-height: 0;
+  padding: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  touch-action: manipulation;
+}
+
+.key.white {
+  height: 128px;
+  background: #fbfaf7;
+  border: 1px solid #bbb;
+  border-radius: 0 0 6px 6px;
+  color: #555;
+  z-index: 1;
+}
+
+.key.black {
+  height: 80px;
+  background: #1c1c1c;
+  border: 1px solid #000;
+  border-radius: 0 0 4px 4px;
+  z-index: 2;
+}
+
+.key.white:active {
+  background: #e6e0d2;
+}
+
+.key.black:active {
+  background: #444;
+}
+
+.key.white.on {
+  background: #f5d58f;
+}
+
+.key.black.on {
+  background: #b07a14;
+}
+
+.key-label {
+  font-size: 0.7rem;
+  padding-bottom: 6px;
+  pointer-events: none;
+}
+
+/* Chips */
+.chips-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.chip {
+  padding: 0;
+  touch-action: manipulation;
+}
+
+.chip-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 56px;
+  min-height: 48px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-weight: 600;
+  line-height: 1.2;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.chip-btn small {
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.chip.selected .chip-btn {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.chip.dragging {
+  z-index: 10;
+  opacity: 0.85;
+}
+
+.chip-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.chip-panel .row {
+  margin-top: 0;
+}
+
+/* Settings */
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.settings h2 {
+  margin-top: 8px;
+}
+
+.slider output {
+  float: right;
+  font-weight: 400;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.slider input[type="range"] {
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  accent-color: var(--accent);
 }

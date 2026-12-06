@@ -3,17 +3,20 @@ import { useMemo, useState } from "react";
 import { db, sortByTitle } from "../lib/db";
 import { displayPitch } from "../lib/notes";
 import { usePlayback } from "../usePlayback";
-import { BackupPanel } from "./BackupPanel";
+import { useSettings } from "../useSettings";
+import { BackupReminder, InstallHint } from "./Banners";
 
 interface Props {
   onAdd: () => void;
   onEdit: (id: string) => void;
+  onSettings: () => void;
 }
 
-export function Library({ onAdd, onEdit }: Props) {
+export function Library({ onAdd, onEdit, onSettings }: Props) {
   const songs = useLiveQuery(() => db.songs.toArray().then(sortByTitle), []);
   const [query, setQuery] = useState("");
   const { isPlaying, toggle } = usePlayback();
+  const settings = useSettings();
 
   const shown = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -25,10 +28,18 @@ export function Library({ onAdd, onEdit }: Props) {
     <div className="page">
       <header className="bar">
         <h1>Pitches</h1>
-        <button className="primary" onClick={onAdd}>
-          + Add song
-        </button>
+        <div className="bar-actions">
+          <button onClick={onSettings} aria-label="Settings">
+            ⚙
+          </button>
+          <button className="primary" onClick={onAdd}>
+            + Add song
+          </button>
+        </div>
       </header>
+
+      <InstallHint dismissed={settings.installHintDismissed} />
+      {songs && <BackupReminder settings={settings} songCount={songs.length} />}
 
       {songs && songs.length > 0 && (
         <input
@@ -75,8 +86,6 @@ export function Library({ onAdd, onEdit }: Props) {
           })}
         </ul>
       )}
-
-      <BackupPanel songCount={songs?.length ?? 0} />
     </div>
   );
 }

@@ -1,6 +1,6 @@
 // Backup export/import (DESIGN.md §4 "Export / backup file format", §5.8).
 
-import type { PitchesDB } from "./db";
+import { markChanged, type PitchesDB } from "./db";
 import { parseNote } from "./notes";
 import type { Note, SetList, Song } from "./types";
 
@@ -126,4 +126,5 @@ export async function applyImport(database: PitchesDB, data: BackupData, mode: I
       await database.setLists.bulkPut(mergeById(setLists, data.setLists));
     }
   });
+  await markChanged(database);
 }

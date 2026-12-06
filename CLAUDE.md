@@ -5,6 +5,8 @@ A starting-pitch PWA for a cappella groups: tap a song, hear its starting notes 
 ## Read first
 - **[DESIGN.md](DESIGN.md) is the source of truth** for behavior, the data model, and milestones. Read it before adding features or changing behavior. If a change conflicts with it, ask the user, then update DESIGN.md along with the code.
 - Build in milestone order (M1 → M2 → M3). Don't start a later milestone's features early.
+- **Keep [STATUS.md](STATUS.md) current.** Check off each item (`- [x]`) as soon as it's built and verified, in the same commit as the work. Mark a milestone ✅ with its date when every item is done. Leave an item unchecked with a short note if it's postponed.
+- At the end of each milestone, commit and push. Pushing to `main` deploys to GitHub Pages; watch the Actions run and check the live site.
 
 ## Stack
 React + TypeScript (strict) + Vite, `vite-plugin-pwa`, Dexie (IndexedDB), Web Audio API, Web Speech API, dnd-kit. No backend, no accounts. Everything runs offline after the first load.
@@ -28,6 +30,7 @@ React + TypeScript (strict) + Vite, `vite-plugin-pwa`, Dexie (IndexedDB), Web Au
 The user's `~/.npmrc` sets `bin-links=false`, so `node_modules/.bin` doesn't exist. The npm scripts call each tool's entry file directly (e.g. `node node_modules/vite/bin/vite.js`). Keep new scripts in that form, and don't change the user's npm config.
 
 ## Layout
-- `src/lib/`: framework-free modules: `notes` (parsing, pitch math), `tones` (tone registry), `speech`, `player` (playback sequencing), `db` (Dexie), `backup` (export/import)
-- `src/components/`: React screens (`Library`, `SongEditor`, `BackupPanel`)
-- `src/usePlayback.ts`: React hook over the shared player (tap to play, tap again to stop)
+- `src/lib/`: framework-free modules: `notes` (parsing, pitch math), `noteEdit` (note-list edits), `keyboard` (piano layout), `tones` (tone registry), `speech`, `player` (playback sequencing), `db` (Dexie: songs, set lists, settings), `backup` (export/import), `safety` (backup reminder, persistent storage, iOS install hint)
+- `src/components/`: React screens and parts (`Library`, `SongEditor`, `PianoKeyboard`, `NoteChips`, `SettingsScreen`, `BackupPanel`, `Banners`)
+- `src/usePlayback.ts`, `src/useSettings.ts`: React hooks over the shared player and live settings
+- DB schema changes: add a new `this.version(n)` in `db.ts`; never edit an existing version. Test that older data survives the upgrade.

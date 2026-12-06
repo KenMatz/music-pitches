@@ -2,7 +2,7 @@
 
 A starting-pitch app for a cappella groups. The user saves songs with their starting pitches. Tapping a song plays the pitches one at a time, then speaks the song's title.
 
-Status: M1 done (2026-12-06). M2 in progress.
+Status: M1 done (2026-12-06). M2 built and deployed (2026-12-06); waiting on device check. Progress is tracked in [STATUS.md](STATUS.md).
 
 Live: https://kenmatz.github.io/music-pitches/ (every push to `main` deploys).
 
@@ -70,6 +70,8 @@ interface SetList {
   updatedAt: number;
 }
 
+// Stored as one row in the IndexedDB `settings` table (schema v2).
+// Not included in backup files.
 interface Settings {
   toneId: "pitchpipe";        // more tones later (sine, piano, organ)
   noteDurationMs: number;     // default ~1200
@@ -77,8 +79,11 @@ interface Settings {
   voiceURI?: string;          // chosen speechSynthesis voice
   speechRate: number;         // default 1.0
   autoAdvance: boolean;       // performance mode: advance after playback
+  blackKeySpelling: "flat" | "sharp"; // editor keyboard
   lastBackupAt?: number;
   lastChangeAt?: number;      // drives backup reminders
+  backupReminderSnoozedUntil?: number;
+  installHintDismissed?: boolean;
 }
 ```
 
@@ -125,6 +130,8 @@ interface Settings {
 - Tapping a keyboard key plays the note and appends it.
 - A **▶ Preview** button plays the whole sequence plus the title.
 - Keep the user's spelling (Bb vs A#) for display.
+- Part labels belong to a position in the list. Editing the text keeps each slot's label; dragging or ◀ ▶ moves a note together with its label.
+- Touch drag starts with press-and-hold (250 ms) so swiping still scrolls the page.
 
 ### 5.5 Library
 - One searchable list of all songs (search matches title and sayAs).
