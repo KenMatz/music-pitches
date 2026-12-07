@@ -2,7 +2,7 @@
 
 A starting-pitch app for a cappella groups. The user saves songs with their starting pitches. Tapping a song plays the pitches one at a time, then speaks the song's title.
 
-Status: M1 and M2 done (2026-12-06). M3 built and deployed (2026-12-06); waiting on device check. Progress is tracked in [STATUS.md](STATUS.md).
+Status: M1 and M2 done (2026-12-06). M3 done (2026-12-07). Progress is tracked in [STATUS.md](STATUS.md).
 
 Live: https://kenmatz.github.io/music-pitches/ (every push to `main` deploys).
 

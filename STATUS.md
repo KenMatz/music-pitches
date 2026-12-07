@@ -36,7 +36,7 @@ Live app: https://kenmatz.github.io/music-pitches/
   - [x] Voice picker lists and uses the device's voices (Galaxy S25)
   - [ ] Fix a mispronounced title with "say it like". *Postponed by choice; passes in automated browser tests, still needs a by-ear check on a phone.*
 
-## M3 — "Concert-ready" (built 2026-12-06; waiting on your device check)
+## M3 — "Concert-ready" ✅ 2026-12-07
 
 - [x] Set lists: create, rename, reorder (drag handle or ▲ ▼), remove, delete; Songs / Set lists tabs on the main screen
 - [x] Deleting a song removes it from its set lists, after a confirmation that names them
@@ -49,4 +49,9 @@ Live app: https://kenmatz.github.io/music-pitches/
 - [x] Keyboard and pedal shortcuts: Space/Enter play or stop, → ↓ PageDown next, ← ↑ PageUp previous
 - [x] Share sheet for backup export on phones and tablets (plain download on desktop)
 - **Acceptance**
-  - [ ] Run a full mock concert from a set list using only Next and play (or a Bluetooth pedal); the screen never sleeps. *Passes in automated browser tests (including pedal keys); confirm on your phone.*
+  - [x] Run a full mock concert from a set list using only Next and play; the screen never sleeps (Galaxy S25: mock concert, Back-gesture guard, Hold to exit, share-sheet backup)
+  - [ ] Bluetooth page-turner pedal on a real device. *Not tested: no pedal on hand. The pedal keys pass in automated browser tests.*
+
+## Testing
+
+- [x] Browser checks for all three milestones kept in the repo (`e2e/`, `npm run e2e`): 108 checks pass locally and on the live site (2026-12-07)

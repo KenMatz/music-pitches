@@ -25,6 +25,7 @@ React + TypeScript (strict) + Vite, `vite-plugin-pwa`, Dexie (IndexedDB), Web Au
 - `npm run typecheck`: TypeScript only
 - `npm run build`: type check and production build into `dist/` (includes the service worker)
 - `npm run preview`: serve `dist/` locally. Use this to test offline and install behavior, which dev mode doesn't cover.
+- `npm run e2e`: browser checks for every milestone (Playwright, headless Chromium) against `npm run preview` on :4173. Build and start the preview first. `npm run e2e:live` runs them against the live site; `node e2e/m3.mjs <url>` runs one milestone. First time on a machine: `npm run e2e:install` downloads Chromium.
 - `node scripts/make-icons.mjs`: regenerate the icons in `public/`
 
 The user's `~/.npmrc` sets `bin-links=false`, so `node_modules/.bin` doesn't exist. The npm scripts call each tool's entry file directly (e.g. `node node_modules/vite/bin/vite.js`). Keep new scripts in that form, and don't change the user's npm config.
@@ -34,4 +35,5 @@ The user's `~/.npmrc` sets `bin-links=false`, so `node_modules/.bin` doesn't exi
 - `src/components/`: React screens and parts (`Library`, `SongEditor`, `PianoKeyboard`, `NoteChips`, `SettingsScreen`, `BackupPanel`, `Banners`, `SetLists`, `SetListEditor`, `Performance`)
 - `src/usePlayback.ts`, `src/useSettings.ts`: React hooks over the shared player and live settings
 - `src/backupActions.ts`: backup file kept ready in memory, so the share sheet opens straight from the tap (Safari requires a user gesture)
+- `e2e/`: browser checks, one script per milestone (`m1.mjs`, `m2.mjs`, `m3.mjs`), plus `run.mjs` to run them all. They fake the speech engine and log audio oscillators so playback order can be checked. Screenshots and downloads go to `e2e/out/` (ignored by git). When a feature changes, update its checks; add an `m4.mjs` for a new milestone and list it in `run.mjs`.
 - DB schema changes: add a new `this.version(n)` in `db.ts`; never edit an existing version. Test that older data survives the upgrade.

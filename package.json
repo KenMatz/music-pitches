@@ -8,7 +8,10 @@
     "build": "node node_modules/typescript/bin/tsc -p . && node node_modules/vite/bin/vite.js build",
     "preview": "node node_modules/vite/bin/vite.js preview",
     "test": "node node_modules/vitest/vitest.mjs run",
-    "typecheck": "node node_modules/typescript/bin/tsc -p ."
+    "typecheck": "node node_modules/typescript/bin/tsc -p .",
+    "e2e": "node e2e/run.mjs",
+    "e2e:live": "node e2e/run.mjs https://kenmatz.github.io/music-pitches/",
+    "e2e:install": "node node_modules/playwright/cli.js install chromium"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
@@ -25,6 +28,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "fake-indexeddb": "^6.2.9",
+    "playwright": "^1.65.2",
     "typescript": "^7.0.2",
     "vite": "^8.4.1",
     "vite-plugin-pwa": "^2.0.0",
