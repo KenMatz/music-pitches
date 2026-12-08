@@ -224,5 +224,4 @@ Each milestone ends with something usable that you test on a real phone.
 ## 10. Open questions
 
 - App name.
-- Hosting provider (decide at the M1 deploy).
 - Exact default note duration and gap (tune by ear in M1).

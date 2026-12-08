@@ -55,3 +55,4 @@ Live app: https://kenmatz.github.io/music-pitches/
 ## Testing
 
 - [x] Browser checks for all three milestones kept in the repo (`e2e/`, `npm run e2e`): 108 checks pass locally and on the live site (2026-12-07)
+- [x] Browser checks run in CI on every push and pull request; a failure blocks the deploy (2026-12-08)

@@ -29,6 +29,24 @@ jobs:
       - run: npm run build
         env:
           BASE_PATH: /${{ github.event.repository.name }}/
+      # Browser checks for every milestone, against the exact build that will
+      # be deployed. A failure here stops the deploy.
+      - run: npm run e2e:install -- --with-deps
+      - name: Browser checks
+        env:
+          BASE_PATH: /${{ github.event.repository.name }}/
+        run: |
+          npm run preview -- --port 4173 --strictPort > preview.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost:4173/${{ github.event.repository.name }}/ && break; sleep 1; done
+          npm run e2e -- http://localhost:4173/${{ github.event.repository.name }}/
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: e2e-output
+          path: |
+            e2e/out
+            preview.log
+          if-no-files-found: ignore
       - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/main'
         with:
